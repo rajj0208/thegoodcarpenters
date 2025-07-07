@@ -56,12 +56,16 @@ export default function FacilitySection() {
               alt="Modern manufacturing facility with advanced machinery" 
               className="rounded-2xl shadow-2xl w-full h-auto"
             />
-            <div className="absolute -top-6 -left-6 bg-secondary text-white p-4 rounded-xl shadow-lg">
+            <motion.div 
+              animate={{ y: [0, -5, 0] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -top-6 -left-6 bg-secondary text-white p-4 rounded-xl shadow-lg"
+            >
               <div className="text-center">
                 <div className="text-2xl font-bold">25,000</div>
                 <div className="text-sm">sq. ft.</div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

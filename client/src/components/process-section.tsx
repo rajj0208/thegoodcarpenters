@@ -93,54 +93,25 @@ export default function ProcessSection() {
         </motion.div>
 
         {/* Process Timeline */}
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-secondary/20 hidden lg:block"></div>
-          
-          <div className="space-y-16">
-            {steps.map((step, index) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className={`grid lg:grid-cols-2 gap-8 items-center ${
-                  index % 2 === 0 ? '' : 'lg:grid-flow-col-dense'
-                }`}
-              >
-                <div className={`${index % 2 === 0 ? 'lg:text-right' : 'lg:text-left'}`}>
-                  <div className="bg-white p-6 rounded-xl shadow-lg">
-                    <div className={`flex items-center ${
-                      index % 2 === 0 ? 'justify-center lg:justify-end' : 'justify-center lg:justify-start'
-                    } space-x-3 mb-4`}>
-                      <div className="w-10 h-10 bg-secondary text-white rounded-full flex items-center justify-center font-bold">
-                        {step.number}
-                      </div>
-                      <h3 className="font-semibold text-lg">{step.title}</h3>
-                    </div>
-                    <p className="text-gray-600">{step.description}</p>
-                  </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {steps.map((step, index) => (
+            <motion.div
+              key={step.number}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: index * 0.05 }}
+              viewport={{ once: true }}
+              className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 group hover:-translate-y-1 border border-gray-100"
+            >
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-10 h-10 bg-secondary text-white rounded-full flex items-center justify-center font-bold group-hover:bg-secondary/90 transition-colors">
+                  {step.number}
                 </div>
-                
-                {index % 2 === 0 ? (
-                  <div className="lg:text-left">
-                    {index + 1 < steps.length && (
-                      <div className="bg-white p-6 rounded-xl shadow-lg">
-                        <div className="flex items-center space-x-3 mb-4">
-                          <div className="w-10 h-10 bg-secondary text-white rounded-full flex items-center justify-center font-bold">
-                            {steps[index + 1].number}
-                          </div>
-                          <h3 className="font-semibold text-lg">{steps[index + 1].title}</h3>
-                        </div>
-                        <p className="text-gray-600">{steps[index + 1].description}</p>
-                      </div>
-                    )}
-                  </div>
-                ) : null}
-              </motion.div>
-            ))}
-          </div>
+                <h3 className="font-semibold text-lg text-primary">{step.title}</h3>
+              </div>
+              <p className="text-gray-600 leading-relaxed">{step.description}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

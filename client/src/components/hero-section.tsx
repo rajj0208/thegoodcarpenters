@@ -20,6 +20,18 @@ export default function HeroSection() {
         }}
       />
       
+      {/* Floating decorative elements */}
+      <motion.div 
+        animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-20 left-10 w-20 h-20 bg-secondary/10 rounded-full blur-xl"
+      />
+      <motion.div 
+        animate={{ y: [0, 10, 0], rotate: [0, -5, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-20 right-10 w-32 h-32 bg-accent/10 rounded-full blur-xl"
+      />
+      
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
         <motion.h1 
           initial={{ opacity: 0, y: 30 }}
@@ -56,7 +68,7 @@ export default function HeroSection() {
           <Button 
             onClick={() => scrollToSection("portfolio")}
             variant="outline"
-            className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-primary transition-all"
+            className="border-2 border-white text-white bg-transparent px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-primary transition-all"
           >
             <Play className="mr-2 h-5 w-5" />
             View Our Work

@@ -12,6 +12,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calendar } from "lucide-react";
 import Navigation from "@/components/navigation";
 import HeroSection from "@/components/hero-section";
 import VisionSection from "@/components/vision-section";
@@ -224,10 +225,20 @@ export default function Home() {
                     
                     <Button 
                       type="submit" 
-                      className="w-full bg-secondary hover:bg-secondary/90 text-white py-3 rounded-full font-semibold"
+                      className="w-full bg-secondary hover:bg-secondary/90 text-white py-3 rounded-full font-semibold transform hover:scale-105 transition-all shadow-lg"
                       disabled={createConsultationMutation.isPending}
                     >
-                      {createConsultationMutation.isPending ? "Booking..." : "Book Free Consultation"}
+                      {createConsultationMutation.isPending ? (
+                        <div className="flex items-center space-x-2">
+                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                          <span>Booking...</span>
+                        </div>
+                      ) : (
+                        <>
+                          <Calendar className="mr-2 h-5 w-5" />
+                          Book Free Consultation
+                        </>
+                      )}
                     </Button>
                   </form>
                 </Form>

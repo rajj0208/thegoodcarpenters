@@ -44,9 +44,13 @@ export default function VisionSection() {
               alt="Modern luxury living room interior" 
               className="rounded-2xl shadow-2xl w-full h-auto"
             />
-            <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-secondary rounded-full flex items-center justify-center shadow-xl">
+            <motion.div 
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="absolute -bottom-6 -right-6 w-24 h-24 bg-secondary rounded-full flex items-center justify-center shadow-xl"
+            >
               <Award className="text-white h-8 w-8" />
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

@@ -118,6 +118,8 @@ export class MemStorage implements IStorage {
     const consultation: Consultation = { 
       ...insertConsultation, 
       id,
+      budget: insertConsultation.budget || null,
+      message: insertConsultation.message || null,
       createdAt: new Date()
     };
     this.consultations.set(id, consultation);
@@ -134,7 +136,11 @@ export class MemStorage implements IStorage {
 
   async createProject(insertProject: InsertProject): Promise<Project> {
     const id = this.currentProjectId++;
-    const project: Project = { ...insertProject, id };
+    const project: Project = { 
+      ...insertProject, 
+      id,
+      completionDate: insertProject.completionDate || null
+    };
     this.projects.set(id, project);
     return project;
   }
