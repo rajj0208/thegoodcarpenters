@@ -69,7 +69,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       {/* Maintenance Notice */}
-      <div className="bg-secondary text-white py-3 px-4 text-center text-sm font-medium relative z-50 shadow-lg">
+      <div className="bg-secondary text-white py-2 px-4 text-center text-sm font-medium">
         🔧 This website is currently under maintenance. Some features may be temporarily unavailable.
       </div>
       <Navigation />
@@ -190,7 +190,7 @@ export default function Home() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Budget Range (Optional)</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value || ""}>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                               <SelectTrigger>
                                 <SelectValue placeholder="Select budget range" />
@@ -220,7 +220,6 @@ export default function Home() {
                               placeholder="Tell us about your vision, preferences, or any specific requirements..."
                               className="min-h-[100px]"
                               {...field}
-                              value={field.value || ""}
                             />
                           </FormControl>
                           <FormMessage />
