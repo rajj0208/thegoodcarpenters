@@ -68,10 +68,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Maintenance Notice */}
-      <div className="bg-secondary text-white py-2 px-4 text-center text-sm font-medium">
-        🔧 This website is currently under maintenance. Some features may be temporarily unavailable.
-      </div>
       <Navigation />
       <HeroSection />
       <VisionSection />

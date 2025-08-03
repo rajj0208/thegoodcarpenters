@@ -33,9 +33,12 @@ export default function Navigation() {
             <div className="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
               <Hammer className="text-white h-4 w-4" />
             </div>
-            <span className="font-playfair font-semibold text-xl text-primary">
-              The Good Carpenters
-            </span>
+            <div className="flex flex-col">
+              <span className="font-playfair font-semibold text-xl text-primary">
+                The Good Carpenters
+              </span>
+              <span className="text-xs text-gray-500">Under Maintenance</span>
+            </div>
           </div>
           
           <div className="hidden md:flex items-center space-x-8">
@@ -65,7 +68,7 @@ export default function Navigation() {
             </button>
             <Button 
               onClick={() => scrollToSection("contact")}
-              className="bg-secondary hover:bg-secondary/90 text-white px-6 py-2 rounded-full"
+              className="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded-full"
             >
               Book Consultation
             </Button>
@@ -106,7 +109,7 @@ export default function Navigation() {
                   </button>
                   <Button 
                     onClick={() => scrollToSection("contact")}
-                    className="bg-secondary hover:bg-secondary/90 text-white mt-4"
+                    className="bg-primary hover:bg-primary/90 text-white mt-4"
                   >
                     Book Consultation
                   </Button>
