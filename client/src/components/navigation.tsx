@@ -30,7 +30,7 @@ export default function Navigation() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+            <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
               <Hammer className="text-white h-4 w-4" />
             </div>
             <div className="flex flex-col">
@@ -68,7 +68,8 @@ export default function Navigation() {
             </button>
             <Button 
               onClick={() => scrollToSection("contact")}
-              className="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded-full"
+              className="bg-gray-900 hover:bg-gray-800 text-white px-6 py-2 rounded-full border-0"
+              style={{ backgroundColor: '#1f2937', color: 'white' }}
             >
               Book Consultation
             </Button>
@@ -109,7 +110,8 @@ export default function Navigation() {
                   </button>
                   <Button 
                     onClick={() => scrollToSection("contact")}
-                    className="bg-primary hover:bg-primary/90 text-white mt-4"
+                    className="bg-gray-900 hover:bg-gray-800 text-white mt-4 border-0"
+                    style={{ backgroundColor: '#1f2937', color: 'white' }}
                   >
                     Book Consultation
                   </Button>
